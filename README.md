@@ -59,7 +59,7 @@ The Composer API at li.quest is used for execution. The vault contract address b
 ## Project Structure
 
 ```
-minidao-yield/          Bot and API server
+minidao/
   src/
     index.ts            Telegraf bot, all commands, vote logic
     lifi.ts             LI.FI Earn API and Composer calls
@@ -67,12 +67,13 @@ minidao-yield/          Bot and API server
     api.ts              Express REST API for the Mini App
     state.ts            Shared in-memory state
     types.ts            TypeScript interfaces
-
-minidao-webapp/         Telegram Mini App frontend
-  src/
-    App.tsx             Full Mini App UI (single file)
-    main.tsx            React entry point
-  index.html            Telegram WebApp script included
+  webapp/               Telegram Mini App frontend
+    src/
+      App.tsx           Full Mini App UI (single file)
+      main.tsx          React entry point
+    index.html          Telegram WebApp script included
+    vite.config.ts
+    package.json
 ```
 
 ---
@@ -96,7 +97,7 @@ npm run dev
 For the Mini App, deploy it to Vercel so Telegram can load it over HTTPS:
 
 ```bash
-cd minidao-webapp
+cd webapp
 npm install
 npx vercel --prod
 ```
